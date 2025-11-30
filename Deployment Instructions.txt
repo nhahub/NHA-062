@@ -1,0 +1,31 @@
+1-Deploy Terraform Infrastructure
+************************************
+cd repo1
+terraform init
+terraform plan -var-file="terraform.tfvars"
+terraform apply -var-file="terraform.tfvars"
+*********************************************
+2: Configure kubectl
+***********************
+aws eks update-kubeconfig --region us-west-2 --name jenkins-eks-cluster
+***************************************************************************
+3-Deploy Kubernetes Resources
+******************************
+cd repo2
+kubectl apply -f namespaces/
+kubectl apply -f configs/
+kubectl apply -f jenkins/
+kubectl apply -f application/
+*****************************************************************************
+Access Jenkins
+***************
+1) Get Jenkins URL:
+   -->kubectl get svc -n jenkins
+2) Access Jenkins at: http://<load-balancer-url>:8080
+*******************************************************************************
+5-Test Application
+*********************
+1) kubectl get ingress -n production
+   The application will be available at: http://<load-balancer-hostname>
+2) Load Balancer Testing
+   curl http://$(terraform output -raw load_balancer_hostname)

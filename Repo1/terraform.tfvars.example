@@ -1,0 +1,11 @@
+aws_region        = "us-west-2"
+cluster_name      = "jenkins-eks-cluster"
+cluster_version   = "1.28"
+vpc_cidr          = "10.0.0.0/16"
+instance_types    = ["t3.medium"]
+desired_size      = 2
+max_size          = 3
+min_size          = 2
+dockerhub_username = "your-dockerhub-username"
+dockerhub_password = "your-dockerhub-password"
+github_token      = "your-github-token"

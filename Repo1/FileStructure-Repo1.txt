@@ -1,0 +1,8 @@
+repo1/
+├── main.tf
+├── variables.tf
+├── outputs.tf
+├── vpc.tf
+├── security_groups.tf
+├── eks.tf
+└── terraform.tfvars.example
